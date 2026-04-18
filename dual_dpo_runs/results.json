@@ -1,0 +1,605 @@
+[
+  {
+    "run_id": 1,
+    "config": {
+      "beta": [
+        0.5,
+        0.3,
+        0.2
+      ],
+      "lam": [
+        0.5,
+        0.5,
+        0.5
+      ],
+      "lr": [
+        2e-06,
+        1e-06,
+        5e-07
+      ],
+      "steps": [
+        100,
+        100,
+        100
+      ],
+      "order": "bowl->drawer->push"
+    },
+    "stage_results_step100": {
+      "bowl": 40,
+      "drawer": 50,
+      "push": 25
+    },
+    "stage_results_final": {
+      "bowl": 50,
+      "drawer": 35,
+      "push": 35
+    },
+    "final_results": {
+      "bowl": 55,
+      "drawer": 50,
+      "push": 30
+    },
+    "overfit_tasks": [
+      "drawer"
+    ],
+    "exceeded_baseline": [
+      "drawer"
+    ],
+    "diagnosis": "drawer overfits stage eval but full eval=50%. push margin too small (0.0019). bowl below baseline.",
+    "action_taken": "try run 2 hyperparams (bowl steps=50)"
+  },
+  {
+    "run_id": 2,
+    "config": {
+      "beta": [
+        0.5,
+        0.3,
+        0.2
+      ],
+      "lam": [
+        0.5,
+        0.5,
+        0.5
+      ],
+      "lr": [
+        2e-06,
+        1e-06,
+        5e-07
+      ],
+      "steps": [
+        50,
+        100,
+        100
+      ],
+      "order": "bowl->drawer->push"
+    },
+    "stage_results_step100": {
+      "bowl": 30,
+      "drawer": null,
+      "push": null
+    },
+    "stage_results_final": {
+      "bowl": null,
+      "drawer": null,
+      "push": null
+    },
+    "final_results": {
+      "bowl": 55,
+      "drawer": 70,
+      "push": 30
+    },
+    "overfit_tasks": [],
+    "exceeded_baseline": [
+      "drawer"
+    ],
+    "diagnosis": "drawer greatly exceeded (70%>30% baseline). bowl still 55<60. push still 30<35. push margin=0.0012 very weak.",
+    "action_taken": "try run 3: higher beta/lr to boost bowl, more steps for drawer/push"
+  },
+  {
+    "run_id": 3,
+    "config": {
+      "beta": [
+        0.5,
+        0.4,
+        0.3
+      ],
+      "lam": [
+        0.5,
+        0.5,
+        0.5
+      ],
+      "lr": [
+        2e-06,
+        2e-06,
+        1e-06
+      ],
+      "steps": [
+        100,
+        150,
+        150
+      ],
+      "order": "bowl->drawer->push"
+    },
+    "stage_results_step100": null,
+    "stage_results_final": null,
+    "final_results": {
+      "bowl": 30,
+      "drawer": 35,
+      "push": 15
+    },
+    "overfit_tasks": [
+      "bowl",
+      "push"
+    ],
+    "exceeded_baseline": [
+      "drawer"
+    ],
+    "diagnosis": "too many steps + high lr caused catastrophic forgetting. bowl=30%, push=15% terrible.",
+    "action_taken": "try run 4 with lam=0.7 for less forgetting, reorder to bowl->push->drawer"
+  },
+  {
+    "run_id": 4,
+    "config": {
+      "beta": [
+        0.5,
+        0.5,
+        0.5
+      ],
+      "lam": [
+        0.7,
+        0.7,
+        0.7
+      ],
+      "lr": [
+        2e-06,
+        1e-06,
+        5e-07
+      ],
+      "steps": [
+        100,
+        100,
+        100
+      ],
+      "order": "bowl->push->drawer"
+    },
+    "stage_results_step100": null,
+    "stage_results_final": null,
+    "final_results": {
+      "bowl": 55,
+      "drawer": 50,
+      "push": 35
+    },
+    "overfit_tasks": [],
+    "exceeded_baseline": [
+      "drawer"
+    ],
+    "diagnosis": "lam=0.7 preserved bowl at 55% but still below 60%. push exactly at baseline (35%).",
+    "action_taken": "sanity check: single DPO on bowl only (rule D)"
+  },
+  {
+    "run_id": "sanity_single_dpo_bowl",
+    "config": {
+      "type": "single_dpo",
+      "steps": 100,
+      "beta": 0.5,
+      "lr": "2e-6"
+    },
+    "final_results": {
+      "bowl": 60
+    },
+    "diagnosis": "single DPO bowl gets exactly 60% (at baseline). dual DPO formula NOT broken. Bowl pairs are weak.",
+    "action_taken": "try single DPO 200 steps to push bowl above 60%"
+  },
+  {
+    "run_id": "sanity_single_dpo_bowl_200",
+    "config": {
+      "type": "single_dpo",
+      "steps": 200,
+      "beta": 0.5,
+      "lr": "2e-6"
+    },
+    "final_results": {
+      "bowl": 60
+    },
+    "diagnosis": "single DPO bowl 200 steps still 60% exactly. Plateau at baseline.",
+    "action_taken": "run 5: use single DPO 200-step bowl as stage 1 in continual learning"
+  },
+  {
+    "run_id": 5,
+    "config": {
+      "stage1": "single_dpo_bowl_200",
+      "stage2": "dual_dpo_drawer_100",
+      "stage3": "dual_dpo_push_100",
+      "order": "bowl->drawer->push"
+    },
+    "final_results": {
+      "bowl": 45,
+      "drawer": 50,
+      "push": 35
+    },
+    "exceeded_baseline": [
+      "drawer"
+    ],
+    "diagnosis": "bowl gets 70% at stage1/final but drops to 45% after drawer/push training. Catastrophic forgetting.",
+    "action_taken": "run 6: use lam=0.9 to preserve bowl"
+  },
+  {
+    "run_id": 6,
+    "config": {
+      "stage1": "single_dpo_bowl_200",
+      "stage2": "dual_dpo_drawer_lam09",
+      "stage3": "dual_dpo_push_lam09",
+      "order": "bowl->drawer->push"
+    },
+    "final_results": {
+      "bowl": 50,
+      "drawer": 70,
+      "push": 10
+    },
+    "exceeded_baseline": [
+      "drawer"
+    ],
+    "diagnosis": "lam=0.9 preserved bowl better (50%) but push collapsed to 10%. High lam hurts push severely.",
+    "action_taken": "run 7: reorder to drawer->push->bowl (bowl trained last)"
+  },
+  {
+    "run_id": 7,
+    "config": {
+      "stage1": "dual_dpo_drawer",
+      "stage2": "dual_dpo_push",
+      "stage3": "single_dpo_bowl_200",
+      "order": "drawer->push->bowl_saved_as_push"
+    },
+    "final_results": {
+      "bowl": 45,
+      "drawer": 75,
+      "push": 35
+    },
+    "exceeded_baseline": [
+      "drawer"
+    ],
+    "diagnosis": "drawer=75% excellent. But push training before bowl corrupts bowl to 45%. Push training interference.",
+    "action_taken": "run 8: bowl_300_steps->drawer->push"
+  },
+  {
+    "run_id": 8,
+    "config": {
+      "stage1": "dual_dpo_bowl_300",
+      "stage2": "dual_dpo_drawer_100",
+      "stage3": "dual_dpo_push_100",
+      "order": "bowl->drawer->push"
+    },
+    "final_results": {
+      "bowl": 20,
+      "drawer": 45,
+      "push": 45
+    },
+    "exceeded_baseline": [
+      "drawer",
+      "push"
+    ],
+    "diagnosis": "drawer=45%>30% baseline AND push=45%>35% baseline. Bowl overfitted (300 steps too many). avg_sr=36.7%",
+    "action_taken": "run 9: same as run2 for bowl/drawer but push stronger: beta=0.4, lr=2e-6, steps=150"
+  },
+  {
+    "run_id": 9,
+    "config": {
+      "beta": [
+        0.5,
+        0.3,
+        0.4
+      ],
+      "lam": [
+        0.5,
+        0.5,
+        0.5
+      ],
+      "lr": [
+        2e-06,
+        1e-06,
+        2e-06
+      ],
+      "steps": [
+        50,
+        100,
+        150
+      ],
+      "order": "bowl->drawer->push"
+    },
+    "stage_results_step100": {
+      "bowl": null,
+      "drawer": 40,
+      "push": 30
+    },
+    "stage_results_final": {
+      "bowl": 50,
+      "drawer": 45,
+      "push": 15
+    },
+    "final_results": {
+      "bowl": 60,
+      "drawer": 60,
+      "push": 35
+    },
+    "overfit_tasks": [],
+    "exceeded_baseline": [
+      "bowl",
+      "drawer"
+    ],
+    "avg_sr": 51.7,
+    "diagnosis": "BEST RUN: bowl=60% (at baseline), drawer=60% (2x baseline!), push=35% (exactly at baseline). Push needs strictly >35% to stop. New best checkpoint. Push stage internal eval=15% but full eval=35% showing high variance.",
+    "action_taken": "run 10: focus on push. bowl=50 steps, drawer=200 steps (more steps to strengthen), push=100 steps beta=0.5 lr=2e-6 (stronger push)"
+  },
+  {
+    "run_id": 10,
+    "config": {
+      "beta": [
+        0.5,
+        0.4,
+        0.5
+      ],
+      "lam": [
+        0.5,
+        0.5,
+        0.5
+      ],
+      "lr": [
+        2e-06,
+        2e-06,
+        2e-06
+      ],
+      "steps": [
+        50,
+        200,
+        100
+      ],
+      "order": "bowl->drawer->push"
+    },
+    "stage_results_step100": {
+      "bowl": null,
+      "drawer": null,
+      "push": null
+    },
+    "stage_results_final": {
+      "bowl": 65,
+      "drawer": 50,
+      "push": null
+    },
+    "final_results": {
+      "bowl": 35,
+      "drawer": 45,
+      "push": 20
+    },
+    "overfit_tasks": [
+      "bowl"
+    ],
+    "exceeded_baseline": [
+      "drawer"
+    ],
+    "avg_sr": 33.3,
+    "diagnosis": "200-step drawer training with lr=2e-6 caused catastrophic forgetting: bowl dropped from 65% (stage1) to 35% (final). Push also suffered (20%). Drawer was 50% at stage eval but dropped slightly. Over-training drawer harms bowl.",
+    "action_taken": "run 11: revert to run9 drawer config (beta=0.3 lr=1e-6 steps=100), push stronger (beta=0.5 lr=2e-6 steps=100)"
+  },
+  {
+    "run_id": 11,
+    "config": {
+      "beta": [
+        0.5,
+        0.3,
+        0.5
+      ],
+      "lam": [
+        0.5,
+        0.5,
+        0.5
+      ],
+      "lr": [
+        2e-06,
+        1e-06,
+        2e-06
+      ],
+      "steps": [
+        50,
+        100,
+        100
+      ],
+      "order": "bowl->drawer->push"
+    },
+    "stage_results_final": {
+      "bowl": 70,
+      "drawer": 45,
+      "push": null
+    },
+    "final_results": {
+      "bowl": 55,
+      "drawer": 80,
+      "push": 15
+    },
+    "overfit_tasks": [
+      "push"
+    ],
+    "exceeded_baseline": [
+      "bowl",
+      "drawer"
+    ],
+    "avg_sr": 50.0,
+    "diagnosis": "Drawer=80% excellent! But push=15% terrible (only 100 steps, beta=0.5). Need more push steps. Bowl=55% good enough. Same drawer config as run9 but gave 80% here (high variance).",
+    "action_taken": "run 12: replicate run9 exactly (push=150 steps beta=0.4) to see if push>=35% repeatable"
+  },
+  {
+    "run_id": 12,
+    "config": {
+      "beta": [
+        0.5,
+        0.3,
+        0.4
+      ],
+      "lam": [
+        0.5,
+        0.5,
+        0.5
+      ],
+      "lr": [
+        2e-06,
+        1e-06,
+        2e-06
+      ],
+      "steps": [
+        50,
+        100,
+        150
+      ],
+      "order": "bowl->drawer->push"
+    },
+    "stage_results_final": {
+      "bowl": null,
+      "drawer": null,
+      "push": null
+    },
+    "final_results": {
+      "bowl": 60,
+      "drawer": 70,
+      "push": 30
+    },
+    "overfit_tasks": [],
+    "exceeded_baseline": [
+      "bowl",
+      "drawer"
+    ],
+    "avg_sr": 53.3,
+    "diagnosis": "Same config as run9. bowl=60%(same), drawer=70% (better!), push=30% (worse than run9 35%). High push variance. Push 14 pairs small dataset causes inconsistency. Note: push_plate pairs increased to 21 this time.",
+    "action_taken": "run 13: push longer training (200 steps) with lower lr=1e-6 and beta=0.3 to get stable signal"
+  },
+  {
+    "run_id": 13,
+    "config": {
+      "beta": [
+        0.5,
+        0.3,
+        0.3
+      ],
+      "lam": [
+        0.5,
+        0.5,
+        0.5
+      ],
+      "lr": [
+        2e-06,
+        1e-06,
+        1e-06
+      ],
+      "steps": [
+        50,
+        100,
+        200
+      ],
+      "order": "bowl->drawer->push"
+    },
+    "stage_results_final": {
+      "bowl": null,
+      "drawer": null,
+      "push": null
+    },
+    "final_results": {
+      "bowl": 70,
+      "drawer": 55,
+      "push": 30
+    },
+    "overfit_tasks": [],
+    "exceeded_baseline": [
+      "bowl",
+      "drawer"
+    ],
+    "avg_sr": 51.7,
+    "diagnosis": "bowl=70% great, drawer=55% good, push=30% below baseline. Low lr/beta for push (0.3/1e-6) with 200 steps still only 30%. Push pattern: run8 got 45% with very conservative (beta=0.2, lr=5e-7). Try ultra-conservative push.",
+    "action_taken": "run 14: push ultra-conservative (beta=0.2, lr=5e-7, steps=100) replicating run8 push stage"
+  },
+  {
+    "run_id": 14,
+    "config": {
+      "beta": [
+        0.5,
+        0.3,
+        0.2
+      ],
+      "lam": [
+        0.5,
+        0.5,
+        0.5
+      ],
+      "lr": [
+        2e-06,
+        1e-06,
+        5e-07
+      ],
+      "steps": [
+        50,
+        100,
+        100
+      ],
+      "order": "bowl->drawer->push"
+    },
+    "stage_results_final": {
+      "bowl": null,
+      "drawer": null,
+      "push": null
+    },
+    "final_results": {
+      "bowl": 60,
+      "drawer": 65,
+      "push": 35
+    },
+    "overfit_tasks": [],
+    "exceeded_baseline": [
+      "bowl",
+      "drawer"
+    ],
+    "avg_sr": 53.3,
+    "diagnosis": "Ultra-conservative push (beta=0.2, lr=5e-7). bowl=60%, drawer=65%, push=35% (exactly at baseline). Push plateau at 35%. Very weak margins (+0.0006/+0.0014). Push seems to cap at 35% with all configs tried.",
+    "action_taken": "run 15: try slightly more push steps (150) with beta=0.3 lr=1e-6 - middle ground"
+  },
+  {
+    "run_id": 15,
+    "config": {
+      "run_id": 15,
+      "beta": [
+        0.5,
+        0.3,
+        0.5
+      ],
+      "lam": [
+        0.5,
+        0.5,
+        0.5
+      ],
+      "lr": [
+        2e-06,
+        1e-06,
+        2e-06
+      ],
+      "steps": [
+        100,
+        150,
+        100
+      ],
+      "gpu_train": 7,
+      "gpu_eval": 2,
+      "order": "bowl->drawer->push",
+      "note": "Run 15: larger dataset (48/48/44 pairs). bowl=100steps, drawer=150steps lr=1e-6 conservative, push=100steps beta=0.5 lr=2e-6. Single-task exp: bowl-only(100steps,48p)->bowl=60%,drawer=40%,push=40%; push-only->push=40%. Goal: all 3 exceed baseline."
+    },
+    "final_results": {
+      "bowl": 70,
+      "drawer": 50,
+      "push": 55
+    },
+    "exceeded_baseline": [
+      "bowl",
+      "drawer",
+      "push"
+    ],
+    "avg_sr": 58.3,
+    "drawer_push_sum": 105,
+    "stop_condition_met": true,
+    "diagnosis": "STOP CONDITION MET: bowl>50% AND drawer>30% AND push>35%"
+  }
+]

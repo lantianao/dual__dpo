@@ -1,0 +1,8 @@
+checkpoints/
+data/
+.claude/
+.idea/
+wandb/
+outputs/
+__pycache__/
+*.pyc

@@ -1,0 +1,32 @@
+[robosuite WARNING] No private macro file found! (macros.py:53)
+[robosuite WARNING] It is recommended to use a private macro file (macros.py:54)
+[robosuite WARNING] To setup, run: python /home/haodong/miniconda3/envs/smolvla/lib/python3.10/site-packages/robosuite/scripts/setup_macros.py (macros.py:55)
+Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.
+Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.
+Users of this version of Gym should be able to simply replace 'import gym' with 'import gymnasium as gym' in the vast majority of cases.
+See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.
+[info] using task orders [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+[eval] Matched 'put the bowl on the stove' → libero_goal local_id=1: put the bowl on the stove
+[eval] Loading policy from /home/haodong/566/checkpoints/smolvla_base_multitask_30k/checkpoints/015000/pretrained_model ...
+Reducing the number of VLM layers to 16 ...
+Loading weights from local directory
+[info] using task orders [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+[Warning]: datasets path /home/haodong/566/data/libero_spatial does not exist!
+[Warning]: datasets path /home/haodong/566/data/libero_spatial does not exist!
+  [libero_goal:put the bowl on the stove] rollout 1/20 ✓  (1/1)
+  [libero_goal:put the bowl on the stove] rollout 2/20 ✗  (1/2)
+  [libero_goal:put the bowl on the stove] rollout 3/20 ✓  (2/3)
+  [libero_goal:put the bowl on the stove] rollout 4/20 ✗  (2/4)
+  [libero_goal:put the bowl on the stove] rollout 5/20 ✗  (2/5)
+  [libero_goal:put the bowl on the stove] rollout 6/20 ✓  (3/6)
+  [libero_goal:put the bowl on the stove] rollout 7/20 ✓  (4/7)
+  [libero_goal:put the bowl on the stove] rollout 8/20 ✗  (4/8)
+  [libero_goal:put the bowl on the stove] rollout 9/20 ✓  (5/9)
+  [libero_goal:put the bowl on the stove] rollout 10/20 ✗  (5/10)
+  [libero_goal:put the bowl on the stove] rollout 11/20 ✗  (5/11)
+  [libero_goal:put the bowl on the stove] rollout 12/20 ✗  (5/12)
+  [libero_goal:put the bowl on the stove] rollout 13/20 ✗  (5/13)
+  [libero_goal:put the bowl on the stove] rollout 14/20 ✓  (6/14)
+  [libero_goal:put the bowl on the stove] rollout 15/20 ✓  (7/15)
+  [libero_goal:put the bowl on the stove] rollout 16/20 ✗  (7/16)
+  [libero_goal:put the bowl on the stove] rollout 17/20 ✗  (7/17)

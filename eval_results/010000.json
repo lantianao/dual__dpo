@@ -1,0 +1,10 @@
+{
+  "libero_spatial_0": {
+    "suite": "libero_spatial",
+    "local_id": 0,
+    "task_desc": "pick up the black bowl between the plate and the ramekin and place it on the plate",
+    "successes": 6,
+    "rollouts": 10,
+    "success_rate": 0.6
+  }
+}

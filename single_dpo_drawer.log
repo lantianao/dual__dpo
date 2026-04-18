@@ -1,0 +1,14 @@
+[dpo] Loading policy from /home/haodong/566/checkpoints/PRE_TRAIN/checkpoints/last/pretrained_model
+Reducing the number of VLM layers to 16 ...
+Loading weights from local directory
+[dpo] Loading reference policy (frozen)
+Reducing the number of VLM layers to 16 ...
+Loading weights from local directory
+[dpo] Trainable params: 99.9M
+[dataset] 48 preference pairs loaded from /home/haodong/566/data/preference_pairs/middle_drawer
+step    50 | loss 0.6930 | margin +0.0010 | logr_w -0.0003 | logr_l -0.0047
+[dpo] Saved checkpoint → /home/haodong/566/checkpoints/single_dpo_drawer/step_000050
+step   100 | loss 0.6928 | margin +0.0020 | logr_w -0.0061 | logr_l -0.0080
+[dpo] Saved checkpoint → /home/haodong/566/checkpoints/single_dpo_drawer/step_000100
+step   150 | loss 0.6925 | margin +0.0046 | logr_w -0.0021 | logr_l -0.0123
+[dpo] Training done. Final checkpoint → /home/haodong/566/checkpoints/single_dpo_drawer/final

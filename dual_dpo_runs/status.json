@@ -1,0 +1,15 @@
+{
+  "state": "stop",
+  "run_id": 15,
+  "final_results": {
+    "bowl": 70,
+    "drawer": 50,
+    "push": 55
+  },
+  "stop_reason": "bowl>50% AND drawer>30% AND push>35% all satisfied",
+  "stop_condition": {
+    "bowl": ">50",
+    "drawer": ">30",
+    "push": ">35"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "run_id": 15,
+  "beta":  [0.5, 0.3, 0.5],
+  "lam":   [0.5, 0.5, 0.5],
+  "lr":    [2e-6, 1e-6, 2e-6],
+  "steps": [100, 150, 100],
+  "gpu_train": 7,
+  "gpu_eval": 2,
+  "order": "bowl->drawer->push",
+  "note": "Run 15: larger dataset (48/48/44 pairs). bowl=100steps, drawer=150steps lr=1e-6 conservative, push=100steps beta=0.5 lr=2e-6. Single-task exp: bowl-only(100steps,48p)->bowl=60%,drawer=40%,push=40%; push-only->push=40%. Goal: all 3 exceed baseline."
+}

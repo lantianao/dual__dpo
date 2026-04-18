@@ -1,0 +1,133 @@
+=== Starting Run 15 Stage 1: Bowl ===
+[dual-dpo] Loading policy from /home/haodong/566/checkpoints/smolvla_base_multitask_30k/checkpoints/015000/pretrained_model
+Reducing the number of VLM layers to 16 ...
+Loading weights from local directory
+[dual-dpo] Loading π_old from /home/haodong/566/checkpoints/smolvla_base_multitask_30k/checkpoints/015000/pretrained_model
+Reducing the number of VLM layers to 16 ...
+Loading weights from local directory
+[dual-dpo] π_new = π_old (same checkpoint, λ controls weighting)
+[dual-dpo] Trainable: 99.9M params
+[dual-dpo] β=0.5, λ=0.5
+[dataset] 48 preference pairs from /home/haodong/566/data/preference_pairs/black_bowl
+step    50 | loss 0.6925 | margin +0.0026 | β*margin +0.0015
+[dual-dpo] Saved → /home/haodong/566/checkpoints/dual_dpo_v2/run_015/task1_bowl/step_000050
+step   100 | loss 0.6913 | margin +0.0075 | β*margin +0.0045
+[dual-dpo] Saved → /home/haodong/566/checkpoints/dual_dpo_v2/run_015/task1_bowl/step_000100
+[dual-dpo] Training done → /home/haodong/566/checkpoints/dual_dpo_v2/run_015/task1_bowl/final
+=== Stage 1 done. Starting Stage 2: Drawer ===
+=== Starting Run 15 Stage 2: Drawer ===
+[dual-dpo] Loading policy from /home/haodong/566/checkpoints/dual_dpo_v2/run_015/task1_bowl/final
+Reducing the number of VLM layers to 16 ...
+Loading weights from local directory
+[dual-dpo] Loading π_old from /home/haodong/566/checkpoints/smolvla_base_multitask_30k/checkpoints/015000/pretrained_model
+Reducing the number of VLM layers to 16 ...
+Loading weights from local directory
+[dual-dpo] Loading π_new from /home/haodong/566/checkpoints/dual_dpo_v2/run_015/task1_bowl/final
+Reducing the number of VLM layers to 16 ...
+Loading weights from local directory
+[dual-dpo] Trainable: 99.9M params
+[dual-dpo] β=0.3, λ=0.5
+[dataset] 48 preference pairs from /home/haodong/566/data/preference_pairs/middle_drawer
+step    50 | loss 0.6929 | margin +0.0017 | β*margin +0.0008
+[dual-dpo] Saved → /home/haodong/566/checkpoints/dual_dpo_v2/run_015/task2_drawer/step_000050
+step   100 | loss 0.6927 | margin +0.0033 | β*margin +0.0011
+[dual-dpo] Saved → /home/haodong/566/checkpoints/dual_dpo_v2/run_015/task2_drawer/step_000100
+step   150 | loss 0.6923 | margin +0.0056 | β*margin +0.0012
+[dual-dpo] Training done → /home/haodong/566/checkpoints/dual_dpo_v2/run_015/task2_drawer/final
+=== Stage 2 done. Starting Stage 3: Push ===
+=== Starting Run 15 Stage 3: Push ===
+[dual-dpo] Loading policy from /home/haodong/566/checkpoints/dual_dpo_v2/run_015/task2_drawer/final
+Reducing the number of VLM layers to 16 ...
+Loading weights from local directory
+[dual-dpo] Loading π_old from /home/haodong/566/checkpoints/smolvla_base_multitask_30k/checkpoints/015000/pretrained_model
+Reducing the number of VLM layers to 16 ...
+Loading weights from local directory
+[dual-dpo] Loading π_new from /home/haodong/566/checkpoints/dual_dpo_v2/run_015/task2_drawer/final
+Reducing the number of VLM layers to 16 ...
+Loading weights from local directory
+[dual-dpo] Trainable: 99.9M params
+[dual-dpo] β=0.5, λ=0.5
+[dataset] 44 preference pairs from /home/haodong/566/data/preference_pairs/push_plate
+Traceback (most recent call last):
+  File "/home/haodong/566/train_dual_dpo.py", line 329, in <module>
+    train(args)
+  File "/home/haodong/566/train_dual_dpo.py", line 267, in train
+    loss_pi_w = compute_fm_loss(policy, batch_w, noise, time).mean()
+  File "/home/haodong/566/train_dual_dpo.py", line 141, in compute_fm_loss
+    per_sample, _ = policy.forward(batch, noise=noise, time=time, reduction="none")
+  File "/home/haodong/miniconda3/envs/smolvla/lib/python3.10/site-packages/lerobot/policies/smolvla/modeling_smolvla.py", line 380, in forward
+    losses = self.model.forward(images, img_masks, lang_tokens, lang_masks, state, actions, noise, time)
+  File "/home/haodong/miniconda3/envs/smolvla/lib/python3.10/site-packages/lerobot/policies/smolvla/modeling_smolvla.py", line 785, in forward
+    (_, suffix_out), _ = self.vlm_with_expert.forward(
+  File "/home/haodong/miniconda3/envs/smolvla/lib/python3.10/site-packages/lerobot/policies/smolvla/smolvlm_with_expert.py", line 444, in forward
+    att_outputs, past_key_values = self.forward_cross_attn_layer(
+  File "/home/haodong/miniconda3/envs/smolvla/lib/python3.10/site-packages/lerobot/policies/smolvla/smolvlm_with_expert.py", line 316, in forward_cross_attn_layer
+    att_output = attention_interface(
+  File "/home/haodong/miniconda3/envs/smolvla/lib/python3.10/site-packages/lerobot/policies/smolvla/smolvlm_with_expert.py", line 539, in eager_attention_forward
+    masked_att_weights = torch.where(attention_mask[:, None, :, :], att_weights, big_neg)
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 16.00 MiB. GPU 0 has a total capacity of 47.40 GiB of which 69.69 MiB is free. Process 2638779 has 424.00 MiB memory in use. Process 510759 has 457.17 MiB memory in use. Process 2002038 has 210.00 MiB memory in use. Process 659647 has 210.00 MiB memory in use. Process 3064410 has 1.72 GiB memory in use. Process 3064544 has 1.72 GiB memory in use. Process 3064920 has 1.72 GiB memory in use. Process 4003067 has 32.59 GiB memory in use. Including non-PyTorch memory, this process has 5.52 GiB memory in use. Process 4082543 has 2.71 GiB memory in use. Of the allocated memory 4.97 GiB is allocated by PyTorch, and 44.60 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+=== All 3 stages done. Running full evaluation ===
+=== Final Eval: Bowl ===
+[robosuite WARNING] No private macro file found! (macros.py:53)
+[robosuite WARNING] It is recommended to use a private macro file (macros.py:54)
+[robosuite WARNING] To setup, run: python /home/haodong/miniconda3/envs/smolvla/lib/python3.10/site-packages/robosuite/scripts/setup_macros.py (macros.py:55)
+Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.
+Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.
+Users of this version of Gym should be able to simply replace 'import gym' with 'import gymnasium as gym' in the vast majority of cases.
+See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.
+Loading policy...
+Traceback (most recent call last):
+  File "/home/haodong/566/test_rollout.py", line 49, in <module>
+    policy = SmolVLAPolicy.from_pretrained(str(CHECKPOINT_DIR), local_files_only=True).to(DEVICE).eval()
+  File "/home/haodong/miniconda3/envs/smolvla/lib/python3.10/site-packages/lerobot/policies/pretrained.py", line 96, in from_pretrained
+    config = PreTrainedConfig.from_pretrained(
+  File "/home/haodong/miniconda3/envs/smolvla/lib/python3.10/site-packages/lerobot/configs/policies.py", line 190, in from_pretrained
+    config_file = hf_hub_download(
+  File "/home/haodong/miniconda3/envs/smolvla/lib/python3.10/site-packages/huggingface_hub/utils/_validators.py", line 106, in _inner_fn
+    validate_repo_id(arg_value)
+  File "/home/haodong/miniconda3/envs/smolvla/lib/python3.10/site-packages/huggingface_hub/utils/_validators.py", line 154, in validate_repo_id
+    raise HFValidationError(
+huggingface_hub.errors.HFValidationError: Repo id must be in the form 'repo_name' or 'namespace/repo_name': '/home/haodong/566/checkpoints/dual_dpo_v2/run_015/task3_push/final'. Use `repo_type` argument if needed.
+=== Final Eval: Drawer ===
+[robosuite WARNING] No private macro file found! (macros.py:53)
+[robosuite WARNING] It is recommended to use a private macro file (macros.py:54)
+[robosuite WARNING] To setup, run: python /home/haodong/miniconda3/envs/smolvla/lib/python3.10/site-packages/robosuite/scripts/setup_macros.py (macros.py:55)
+Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.
+Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.
+Users of this version of Gym should be able to simply replace 'import gym' with 'import gymnasium as gym' in the vast majority of cases.
+See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.
+Loading policy...
+Traceback (most recent call last):
+  File "/home/haodong/566/test_rollout.py", line 49, in <module>
+    policy = SmolVLAPolicy.from_pretrained(str(CHECKPOINT_DIR), local_files_only=True).to(DEVICE).eval()
+  File "/home/haodong/miniconda3/envs/smolvla/lib/python3.10/site-packages/lerobot/policies/pretrained.py", line 96, in from_pretrained
+    config = PreTrainedConfig.from_pretrained(
+  File "/home/haodong/miniconda3/envs/smolvla/lib/python3.10/site-packages/lerobot/configs/policies.py", line 190, in from_pretrained
+    config_file = hf_hub_download(
+  File "/home/haodong/miniconda3/envs/smolvla/lib/python3.10/site-packages/huggingface_hub/utils/_validators.py", line 106, in _inner_fn
+    validate_repo_id(arg_value)
+  File "/home/haodong/miniconda3/envs/smolvla/lib/python3.10/site-packages/huggingface_hub/utils/_validators.py", line 154, in validate_repo_id
+    raise HFValidationError(
+huggingface_hub.errors.HFValidationError: Repo id must be in the form 'repo_name' or 'namespace/repo_name': '/home/haodong/566/checkpoints/dual_dpo_v2/run_015/task3_push/final'. Use `repo_type` argument if needed.
+=== Final Eval: Push ===
+[robosuite WARNING] No private macro file found! (macros.py:53)
+[robosuite WARNING] It is recommended to use a private macro file (macros.py:54)
+[robosuite WARNING] To setup, run: python /home/haodong/miniconda3/envs/smolvla/lib/python3.10/site-packages/robosuite/scripts/setup_macros.py (macros.py:55)
+Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.
+Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.
+Users of this version of Gym should be able to simply replace 'import gym' with 'import gymnasium as gym' in the vast majority of cases.
+See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.
+Loading policy...
+Traceback (most recent call last):
+  File "/home/haodong/566/test_rollout.py", line 49, in <module>
+    policy = SmolVLAPolicy.from_pretrained(str(CHECKPOINT_DIR), local_files_only=True).to(DEVICE).eval()
+  File "/home/haodong/miniconda3/envs/smolvla/lib/python3.10/site-packages/lerobot/policies/pretrained.py", line 96, in from_pretrained
+    config = PreTrainedConfig.from_pretrained(
+  File "/home/haodong/miniconda3/envs/smolvla/lib/python3.10/site-packages/lerobot/configs/policies.py", line 190, in from_pretrained
+    config_file = hf_hub_download(
+  File "/home/haodong/miniconda3/envs/smolvla/lib/python3.10/site-packages/huggingface_hub/utils/_validators.py", line 106, in _inner_fn
+    validate_repo_id(arg_value)
+  File "/home/haodong/miniconda3/envs/smolvla/lib/python3.10/site-packages/huggingface_hub/utils/_validators.py", line 154, in validate_repo_id
+    raise HFValidationError(
+huggingface_hub.errors.HFValidationError: Repo id must be in the form 'repo_name' or 'namespace/repo_name': '/home/haodong/566/checkpoints/dual_dpo_v2/run_015/task3_push/final'. Use `repo_type` argument if needed.
+=== Run 15 complete ===

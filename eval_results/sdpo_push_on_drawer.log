@@ -1,0 +1,67 @@
+[robosuite WARNING] No private macro file found! (macros.py:53)
+[robosuite WARNING] It is recommended to use a private macro file (macros.py:54)
+[robosuite WARNING] To setup, run: python /home/haodong/miniconda3/envs/smolvla/lib/python3.10/site-packages/robosuite/scripts/setup_macros.py (macros.py:55)
+Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.
+Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.
+Users of this version of Gym should be able to simply replace 'import gym' with 'import gymnasium as gym' in the vast majority of cases.
+See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.
+Loading policy...
+Reducing the number of VLM layers to 16 ...
+Loading weights from local directory
+Policy and processors loaded.
+[info] using task orders [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+Matched task id=0: open the middle drawer of the cabinet
+[Warning]: datasets path /home/haodong/566/data/libero_spatial does not exist!
+[Warning]: datasets path /home/haodong/566/data/libero_spatial does not exist!
+  rollout 1/50: FAIL
+  rollout 2/50: SUCCESS
+  rollout 3/50: SUCCESS
+  rollout 4/50: SUCCESS
+  rollout 5/50: SUCCESS
+  rollout 6/50: FAIL
+  rollout 7/50: SUCCESS
+  rollout 8/50: FAIL
+  rollout 9/50: FAIL
+  rollout 10/50: FAIL
+  rollout 11/50: FAIL
+  rollout 12/50: SUCCESS
+  rollout 13/50: SUCCESS
+  rollout 14/50: SUCCESS
+  rollout 15/50: FAIL
+  rollout 16/50: SUCCESS
+  rollout 17/50: SUCCESS
+  rollout 18/50: SUCCESS
+  rollout 19/50: FAIL
+  rollout 20/50: SUCCESS
+  rollout 21/50: SUCCESS
+  rollout 22/50: FAIL
+  rollout 23/50: SUCCESS
+  rollout 24/50: FAIL
+  rollout 25/50: FAIL
+  rollout 26/50: SUCCESS
+  rollout 27/50: SUCCESS
+  rollout 28/50: FAIL
+  rollout 29/50: SUCCESS
+  rollout 30/50: SUCCESS
+  rollout 31/50: FAIL
+  rollout 32/50: FAIL
+  rollout 33/50: FAIL
+  rollout 34/50: FAIL
+  rollout 35/50: SUCCESS
+  rollout 36/50: SUCCESS
+  rollout 37/50: SUCCESS
+  rollout 38/50: FAIL
+  rollout 39/50: FAIL
+  rollout 40/50: FAIL
+  rollout 41/50: FAIL
+  rollout 42/50: SUCCESS
+  rollout 43/50: FAIL
+  rollout 44/50: FAIL
+  rollout 45/50: FAIL
+  rollout 46/50: SUCCESS
+  rollout 47/50: FAIL
+  rollout 48/50: SUCCESS
+  rollout 49/50: SUCCESS
+  rollout 50/50: FAIL
+
+Success rate: 25/50 = 50%

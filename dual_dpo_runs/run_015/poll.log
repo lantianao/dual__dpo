@@ -1,0 +1,250 @@
+[2026-04-10 19:06:05] === poll_run015.sh started ===
+[2026-04-10 19:06:05] --- Poll tick ---
+[2026-04-10 19:06:05] Eval done flags: bowl=0 drawer=0 push=0
+[2026-04-10 19:06:05] Not all evals done yet. stage3 tail:
+=== Run 15 Stage 3: Push ===
+[2026-04-10 19:06:05] Sleeping 120s...
+[2026-04-10 19:08:05] --- Poll tick ---
+[2026-04-10 19:08:05] Eval done flags: bowl=0 drawer=0 push=0
+[2026-04-10 19:08:05] Not all evals done yet. stage3 tail:
+=== Run 15 Stage 3: Push ===
+[2026-04-10 19:08:05] Sleeping 120s...
+[2026-04-10 19:10:05] --- Poll tick ---
+[2026-04-10 19:10:05] Eval done flags: bowl=0 drawer=0 push=0
+[2026-04-10 19:10:05] Not all evals done yet. stage3 tail:
+=== Run 15 Stage 3: Push ===
+[2026-04-10 19:10:05] Sleeping 120s...
+[2026-04-10 19:12:05] --- Poll tick ---
+[2026-04-10 19:12:05] Eval done flags: bowl=0 drawer=0 push=0
+[2026-04-10 19:12:05] Not all evals done yet. stage3 tail:
+=== Run 15 Stage 3: Push ===
+[2026-04-10 19:12:05] Sleeping 120s...
+[2026-04-10 19:14:05] --- Poll tick ---
+[2026-04-10 19:14:05] Eval done flags: bowl=0 drawer=0 push=0
+[2026-04-10 19:14:05] Not all evals done yet. stage3 tail:
+=== Run 15 Stage 3: Push ===
+[2026-04-10 19:14:05] Sleeping 120s...
+[2026-04-10 19:16:05] --- Poll tick ---
+[2026-04-10 19:16:05] Eval done flags: bowl=0 drawer=0 push=0
+[2026-04-10 19:16:05] Not all evals done yet. stage3 tail:
+=== Run 15 Stage 3: Push ===
+[2026-04-10 19:16:05] Sleeping 120s...
+[2026-04-10 19:18:05] --- Poll tick ---
+[2026-04-10 19:18:05] Eval done flags: bowl=0 drawer=0 push=0
+[2026-04-10 19:18:05] Not all evals done yet. stage3 tail:
+=== Run 15 Stage 3: Push ===
+[2026-04-10 19:18:05] Sleeping 120s...
+[2026-04-10 19:20:05] --- Poll tick ---
+[2026-04-10 19:20:05] Eval done flags: bowl=0 drawer=0 push=0
+[2026-04-10 19:20:05] Not all evals done yet. stage3 tail:
+=== Run 15 Stage 3: Push ===
+[2026-04-10 19:20:05] Sleeping 120s...
+[2026-04-10 19:22:05] --- Poll tick ---
+[2026-04-10 19:22:05] Eval done flags: bowl=0
+0 drawer=0
+0 push=0
+0
+/home/haodong/566/poll_run015.sh: line 40: [: 0
+0: integer expression expected
+[2026-04-10 19:22:05] Not all evals done yet. stage3 tail:
+  File "/home/haodong/miniconda3/envs/smolvla/lib/python3.10/site-packages/huggingface_hub/utils/_validators.py", line 154, in validate_repo_id
+    raise HFValidationError(
+huggingface_hub.errors.HFValidationError: Repo id must be in the form 'repo_name' or 'namespace/repo_name': '/home/haodong/566/checkpoints/dual_dpo_v2/run_015/task2_drawer/final'. Use `repo_type` argument if needed.
+[2026-04-10 19:22:05] Sleeping 120s...
+[2026-04-10 19:24:05] --- Poll tick ---
+[2026-04-10 19:24:05] Eval done flags: bowl=0
+0 drawer=0
+0 push=0
+0
+/home/haodong/566/poll_run015.sh: line 40: [: 0
+0: integer expression expected
+[2026-04-10 19:24:05] Not all evals done yet. stage3 tail:
+  File "/home/haodong/miniconda3/envs/smolvla/lib/python3.10/site-packages/huggingface_hub/utils/_validators.py", line 154, in validate_repo_id
+    raise HFValidationError(
+huggingface_hub.errors.HFValidationError: Repo id must be in the form 'repo_name' or 'namespace/repo_name': '/home/haodong/566/checkpoints/dual_dpo_v2/run_015/task2_drawer/final'. Use `repo_type` argument if needed.
+[2026-04-10 19:24:05] Sleeping 120s...
+[2026-04-10 19:26:05] --- Poll tick ---
+[2026-04-10 19:26:05] Eval done flags: bowl=0
+0 drawer=0
+0 push=0
+0
+/home/haodong/566/poll_run015.sh: line 40: [: 0
+0: integer expression expected
+[2026-04-10 19:26:05] Not all evals done yet. stage3 tail:
+  File "/home/haodong/miniconda3/envs/smolvla/lib/python3.10/site-packages/huggingface_hub/utils/_validators.py", line 154, in validate_repo_id
+    raise HFValidationError(
+huggingface_hub.errors.HFValidationError: Repo id must be in the form 'repo_name' or 'namespace/repo_name': '/home/haodong/566/checkpoints/dual_dpo_v2/run_015/task2_drawer/final'. Use `repo_type` argument if needed.
+[2026-04-10 19:26:05] Sleeping 120s...
+[2026-04-10 19:28:05] --- Poll tick ---
+[2026-04-10 19:28:05] Eval done flags: bowl=0
+0 drawer=0
+0 push=0
+0
+/home/haodong/566/poll_run015.sh: line 40: [: 0
+0: integer expression expected
+[2026-04-10 19:28:05] Not all evals done yet. stage3 tail:
+  File "/home/haodong/miniconda3/envs/smolvla/lib/python3.10/site-packages/huggingface_hub/utils/_validators.py", line 154, in validate_repo_id
+    raise HFValidationError(
+huggingface_hub.errors.HFValidationError: Repo id must be in the form 'repo_name' or 'namespace/repo_name': '/home/haodong/566/checkpoints/dual_dpo_v2/run_015/task2_drawer/final'. Use `repo_type` argument if needed.
+[2026-04-10 19:28:05] Sleeping 120s...
+[2026-04-10 19:30:05] --- Poll tick ---
+[2026-04-10 19:30:05] Eval done flags: bowl=0
+0 drawer=0
+0 push=0
+0
+/home/haodong/566/poll_run015.sh: line 40: [: 0
+0: integer expression expected
+[2026-04-10 19:30:05] Not all evals done yet. stage3 tail:
+    raise HFValidationError(
+huggingface_hub.errors.HFValidationError: Repo id must be in the form 'repo_name' or 'namespace/repo_name': '/home/haodong/566/checkpoints/dual_dpo_v2/run_015/task2_drawer/final'. Use `repo_type` argument if needed.
+=== Run 15 Stage 3 (redo): Push ===
+[2026-04-10 19:30:05] Sleeping 120s...
+[2026-04-10 19:32:05] --- Poll tick ---
+[2026-04-10 19:32:05] Eval done flags: bowl=0
+0 drawer=0
+0 push=0
+0
+/home/haodong/566/poll_run015.sh: line 40: [: 0
+0: integer expression expected
+[2026-04-10 19:32:05] Not all evals done yet. stage3 tail:
+    raise HFValidationError(
+huggingface_hub.errors.HFValidationError: Repo id must be in the form 'repo_name' or 'namespace/repo_name': '/home/haodong/566/checkpoints/dual_dpo_v2/run_015/task2_drawer/final'. Use `repo_type` argument if needed.
+=== Run 15 Stage 3 (redo): Push ===
+[2026-04-10 19:32:05] Sleeping 120s...
+[2026-04-10 19:34:05] --- Poll tick ---
+[2026-04-10 19:34:05] Eval done flags: bowl=0
+0 drawer=0
+0 push=0
+0
+/home/haodong/566/poll_run015.sh: line 40: [: 0
+0: integer expression expected
+[2026-04-10 19:34:05] Not all evals done yet. stage3 tail:
+    raise HFValidationError(
+huggingface_hub.errors.HFValidationError: Repo id must be in the form 'repo_name' or 'namespace/repo_name': '/home/haodong/566/checkpoints/dual_dpo_v2/run_015/task2_drawer/final'. Use `repo_type` argument if needed.
+=== Run 15 Stage 3 (redo): Push ===
+[2026-04-10 19:34:05] Sleeping 120s...
+[2026-04-10 19:36:05] --- Poll tick ---
+[2026-04-10 19:36:05] Eval done flags: bowl=0
+0 drawer=0
+0 push=0
+0
+/home/haodong/566/poll_run015.sh: line 40: [: 0
+0: integer expression expected
+[2026-04-10 19:36:05] Not all evals done yet. stage3 tail:
+    raise HFValidationError(
+huggingface_hub.errors.HFValidationError: Repo id must be in the form 'repo_name' or 'namespace/repo_name': '/home/haodong/566/checkpoints/dual_dpo_v2/run_015/task2_drawer/final'. Use `repo_type` argument if needed.
+=== Run 15 Stage 3 (redo): Push ===
+[2026-04-10 19:36:05] Sleeping 120s...
+[2026-04-10 19:38:05] --- Poll tick ---
+[2026-04-10 19:38:05] Eval done flags: bowl=0
+0 drawer=0
+0 push=0
+0
+/home/haodong/566/poll_run015.sh: line 40: [: 0
+0: integer expression expected
+[2026-04-10 19:38:05] Not all evals done yet. stage3 tail:
+    raise HFValidationError(
+huggingface_hub.errors.HFValidationError: Repo id must be in the form 'repo_name' or 'namespace/repo_name': '/home/haodong/566/checkpoints/dual_dpo_v2/run_015/task2_drawer/final'. Use `repo_type` argument if needed.
+=== Run 15 Stage 3 (redo): Push ===
+[2026-04-10 19:38:05] Sleeping 120s...
+[2026-04-10 19:40:05] --- Poll tick ---
+[2026-04-10 19:40:05] Eval done flags: bowl=0
+0 drawer=0
+0 push=0
+0
+/home/haodong/566/poll_run015.sh: line 40: [: 0
+0: integer expression expected
+[2026-04-10 19:40:05] Not all evals done yet. stage3 tail:
+    raise HFValidationError(
+huggingface_hub.errors.HFValidationError: Repo id must be in the form 'repo_name' or 'namespace/repo_name': '/home/haodong/566/checkpoints/dual_dpo_v2/run_015/task2_drawer/final'. Use `repo_type` argument if needed.
+=== Run 15 Stage 3 (redo): Push ===
+[2026-04-10 19:40:05] Sleeping 120s...
+[2026-04-10 19:42:05] --- Poll tick ---
+[2026-04-10 19:42:05] Eval done flags: bowl=0
+0 drawer=0 push=0
+/home/haodong/566/poll_run015.sh: line 40: [: 0
+0: integer expression expected
+[2026-04-10 19:42:05] Not all evals done yet. stage3 tail:
+[dual-dpo] Saved → /home/haodong/566/checkpoints/dual_dpo_v2/run_015/task3_push/step_000100
+step   150 | loss 0.6925 | margin +0.0041 | β*margin +0.0018
+[dual-dpo] Training done → /home/haodong/566/checkpoints/dual_dpo_v2/run_015/task3_push/final
+[2026-04-10 19:42:05] Sleeping 120s...
+[2026-04-10 19:44:05] --- Poll tick ---
+[2026-04-10 19:44:05] Eval done flags: bowl=0
+0 drawer=0 push=0
+/home/haodong/566/poll_run015.sh: line 40: [: 0
+0: integer expression expected
+[2026-04-10 19:44:05] Not all evals done yet. stage3 tail:
+[dual-dpo] Saved → /home/haodong/566/checkpoints/dual_dpo_v2/run_015/task3_push/step_000100
+step   150 | loss 0.6925 | margin +0.0041 | β*margin +0.0018
+[dual-dpo] Training done → /home/haodong/566/checkpoints/dual_dpo_v2/run_015/task3_push/final
+[2026-04-10 19:44:05] Sleeping 120s...
+[2026-04-10 19:46:05] --- Poll tick ---
+[2026-04-10 19:46:05] Eval done flags: bowl=1 drawer=0
+0 push=0
+/home/haodong/566/poll_run015.sh: line 40: [: 0
+0: integer expression expected
+[2026-04-10 19:46:05] Not all evals done yet. stage3 tail:
+[dual-dpo] Saved → /home/haodong/566/checkpoints/dual_dpo_v2/run_015/task3_push/step_000100
+step   150 | loss 0.6925 | margin +0.0041 | β*margin +0.0018
+[dual-dpo] Training done → /home/haodong/566/checkpoints/dual_dpo_v2/run_015/task3_push/final
+[2026-04-10 19:46:05] Sleeping 120s...
+[2026-04-10 19:48:05] --- Poll tick ---
+[2026-04-10 19:48:05] Eval done flags: bowl=1 drawer=0
+0 push=0
+/home/haodong/566/poll_run015.sh: line 40: [: 0
+0: integer expression expected
+[2026-04-10 19:48:05] Not all evals done yet. stage3 tail:
+[dual-dpo] Saved → /home/haodong/566/checkpoints/dual_dpo_v2/run_015/task3_push/step_000100
+step   150 | loss 0.6925 | margin +0.0041 | β*margin +0.0018
+[dual-dpo] Training done → /home/haodong/566/checkpoints/dual_dpo_v2/run_015/task3_push/final
+[2026-04-10 19:48:05] Sleeping 120s...
+[2026-04-10 19:50:05] --- Poll tick ---
+[2026-04-10 19:50:05] Eval done flags: bowl=1 drawer=0
+0 push=0
+/home/haodong/566/poll_run015.sh: line 40: [: 0
+0: integer expression expected
+[2026-04-10 19:50:05] Not all evals done yet. stage3 tail:
+[dual-dpo] Saved → /home/haodong/566/checkpoints/dual_dpo_v2/run_015/task3_push/step_000100
+step   150 | loss 0.6925 | margin +0.0041 | β*margin +0.0018
+[dual-dpo] Training done → /home/haodong/566/checkpoints/dual_dpo_v2/run_015/task3_push/final
+[2026-04-10 19:50:05] Sleeping 120s...
+[2026-04-10 19:52:05] --- Poll tick ---
+[2026-04-10 19:52:05] Eval done flags: bowl=1 drawer=1 push=0
+0
+/home/haodong/566/poll_run015.sh: line 40: [: 0
+0: integer expression expected
+[2026-04-10 19:52:05] Not all evals done yet. stage3 tail:
+[dual-dpo] Saved → /home/haodong/566/checkpoints/dual_dpo_v2/run_015/task3_push/step_000100
+step   150 | loss 0.6925 | margin +0.0041 | β*margin +0.0018
+[dual-dpo] Training done → /home/haodong/566/checkpoints/dual_dpo_v2/run_015/task3_push/final
+[2026-04-10 19:52:05] Sleeping 120s...
+[2026-04-10 19:54:05] --- Poll tick ---
+[2026-04-10 19:54:05] Eval done flags: bowl=1 drawer=1 push=0
+0
+/home/haodong/566/poll_run015.sh: line 40: [: 0
+0: integer expression expected
+[2026-04-10 19:54:05] Not all evals done yet. stage3 tail:
+[dual-dpo] Saved → /home/haodong/566/checkpoints/dual_dpo_v2/run_015/task3_push/step_000100
+step   150 | loss 0.6925 | margin +0.0041 | β*margin +0.0018
+[dual-dpo] Training done → /home/haodong/566/checkpoints/dual_dpo_v2/run_015/task3_push/final
+[2026-04-10 19:54:05] Sleeping 120s...
+[2026-04-10 19:56:05] --- Poll tick ---
+[2026-04-10 19:56:05] Eval done flags: bowl=1 drawer=1 push=0
+0
+/home/haodong/566/poll_run015.sh: line 40: [: 0
+0: integer expression expected
+[2026-04-10 19:56:05] Not all evals done yet. stage3 tail:
+[dual-dpo] Saved → /home/haodong/566/checkpoints/dual_dpo_v2/run_015/task3_push/step_000100
+step   150 | loss 0.6925 | margin +0.0041 | β*margin +0.0018
+[dual-dpo] Training done → /home/haodong/566/checkpoints/dual_dpo_v2/run_015/task3_push/final
+[2026-04-10 19:56:05] Sleeping 120s...
+[2026-04-10 19:58:05] --- Poll tick ---
+[2026-04-10 19:58:05] Eval done flags: bowl=1 drawer=1 push=1
+[2026-04-10 19:58:05] All 3 evals complete. Parsing results...
+[2026-04-10 19:58:05] Results: bowl=70% drawer=50% push=55%
+[2026-04-10 19:58:05] New best checkpoint! combined=105 > prev=95. Copying...
+[2026-04-10 19:58:08] Best checkpoint updated.
+results.json updated: {'run_id': 15, 'config': {'run_id': 15, 'beta': [0.5, 0.3, 0.5], 'lam': [0.5, 0.5, 0.5], 'lr': [2e-06, 1e-06, 2e-06], 'steps': [100, 150, 100], 'gpu_train': 7, 'gpu_eval': 2, 'order': 'bowl->drawer->push', 'note': 'Run 15: larger dataset (48/48/44 pairs). bowl=100steps, drawer=150steps lr=1e-6 conservative, push=100steps beta=0.5 lr=2e-6. Single-task exp: bowl-only(100steps,48p)->bowl=60%,drawer=40%,push=40%; push-only->push=40%. Goal: all 3 exceed baseline.'}, 'final_results': {'bowl': 70, 'drawer': 50, 'push': 55}, 'exceeded_baseline': ['bowl', 'drawer', 'push'], 'avg_sr': 58.3, 'drawer_push_sum': 105, 'stop_condition_met': True, 'diagnosis': 'STOP CONDITION MET: bowl>50% AND drawer>30% AND push>35%'}
+[2026-04-10 19:58:08] STOP CONDITION MET. Setting state=stop.
+[2026-04-10 19:58:08] SUCCESS: Run 15 met stop condition. Exiting poll loop.
